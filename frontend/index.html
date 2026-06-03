@@ -16,18 +16,27 @@
         <div class="todo-input-section">
             <form id="todo-form">
                 <div class="input-group">
-                    <input 
-                        type="text" 
-                        id="todo-title" 
-                        placeholder="What needs to be done?" 
+                    <input
+                        type="text"
+                        id="todo-title"
+                        placeholder="What needs to be done?"
                         required
                         autocomplete="off"
                     >
-                    <textarea 
-                        id="todo-description" 
+                    <textarea
+                        id="todo-description"
                         placeholder="Add a description (optional)"
                         rows="2"
                     ></textarea>
+                    <select id="todo-category" class="category-select">
+                        <option value="">No Category</option>
+                        <option value="work">💼 Work</option>
+                        <option value="personal">🏠 Personal</option>
+                        <option value="shopping">🛒 Shopping</option>
+                        <option value="health">💪 Health</option>
+                        <option value="learning">📚 Learning</option>
+                        <option value="other">📌 Other</option>
+                    </select>
                 </div>
                 <button type="submit" class="btn btn-primary">
                     <span class="btn-icon">+</span> Add Todo
@@ -82,10 +91,22 @@
                 </div>
                 <div class="form-group">
                     <label for="edit-todo-description">Description</label>
-                    <textarea 
-                        id="edit-todo-description" 
+                    <textarea
+                        id="edit-todo-description"
                         rows="3"
                     ></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="edit-todo-category">Category</label>
+                    <select id="edit-todo-category" class="category-select">
+                        <option value="">No Category</option>
+                        <option value="work">💼 Work</option>
+                        <option value="personal">🏠 Personal</option>
+                        <option value="shopping">🛒 Shopping</option>
+                        <option value="health">💪 Health</option>
+                        <option value="learning">📚 Learning</option>
+                        <option value="other">📌 Other</option>
+                    </select>
                 </div>
                 <div class="modal-actions">
                     <button type="button" class="btn btn-secondary" id="cancel-edit">Cancel</button>

@@ -9,6 +9,7 @@ let currentFilter = 'all';
 const todoForm = document.getElementById('todo-form');
 const todoTitle = document.getElementById('todo-title');
 const todoDescription = document.getElementById('todo-description');
+const todoCategory = document.getElementById('todo-category');
 const todoList = document.getElementById('todo-list');
 const loadingEl = document.getElementById('loading');
 const errorMessageEl = document.getElementById('error-message');
@@ -22,6 +23,7 @@ const editForm = document.getElementById('edit-form');
 const editTodoId = document.getElementById('edit-todo-id');
 const editTodoTitle = document.getElementById('edit-todo-title');
 const editTodoDescription = document.getElementById('edit-todo-description');
+const editTodoCategory = document.getElementById('edit-todo-category');
 const closeModalBtn = document.getElementById('close-modal');
 const cancelEditBtn = document.getElementById('cancel-edit');
 
@@ -165,6 +167,18 @@ function formatDate(dateString) {
     });
 }
 
+function getCategoryInfo(category) {
+    const categories = {
+        'work': { emoji: '💼', label: 'Work' },
+        'personal': { emoji: '🏠', label: 'Personal' },
+        'shopping': { emoji: '🛒', label: 'Shopping' },
+        'health': { emoji: '💪', label: 'Health' },
+        'learning': { emoji: '📚', label: 'Learning' },
+        'other': { emoji: '📌', label: 'Other' }
+    };
+    return categories[category] || null;
+}
+
 function getFilteredTodos() {
     switch (currentFilter) {
         case 'active':
@@ -186,26 +200,36 @@ function renderTodos() {
         todoList.classList.remove('hidden');
         emptyStateEl.classList.add('hidden');
         
-        todoList.innerHTML = filteredTodos.map(todo => `
-            <li class="todo-item ${todo.completed ? 'completed' : ''}" data-id="${todo.id}">
-                <div class="todo-checkbox ${todo.completed ? 'checked' : ''}" 
-                     onclick="toggleTodo(${todo.id})">
-                </div>
-                <div class="todo-content">
-                    <div class="todo-title">${escapeHtml(todo.title)}</div>
-                    ${todo.description ? `<div class="todo-description">${escapeHtml(todo.description)}</div>` : ''}
-                    <div class="todo-meta">Created ${formatDate(todo.created_at)}</div>
-                </div>
-                <div class="todo-actions">
-                    <button class="icon-btn edit" onclick="openEditModal(${todo.id})" title="Edit">
-                        ✏️
-                    </button>
-                    <button class="icon-btn delete" onclick="confirmDelete(${todo.id})" title="Delete">
-                        🗑️
-                    </button>
-                </div>
-            </li>
-        `).join('');
+        todoList.innerHTML = filteredTodos.map(todo => {
+            const categoryInfo = todo.category ? getCategoryInfo(todo.category) : null;
+            const categoryBadge = categoryInfo
+                ? `<span class="category-badge ${todo.category}">${categoryInfo.emoji} ${categoryInfo.label}</span>`
+                : '';
+            
+            return `
+                <li class="todo-item ${todo.completed ? 'completed' : ''}" data-id="${todo.id}">
+                    <div class="todo-checkbox ${todo.completed ? 'checked' : ''}"
+                         onclick="toggleTodo(${todo.id})">
+                    </div>
+                    <div class="todo-content">
+                        <div class="todo-title">${escapeHtml(todo.title)}</div>
+                        ${todo.description ? `<div class="todo-description">${escapeHtml(todo.description)}</div>` : ''}
+                        <div class="todo-meta">
+                            ${categoryBadge}
+                            <span>Created ${formatDate(todo.created_at)}</span>
+                        </div>
+                    </div>
+                    <div class="todo-actions">
+                        <button class="icon-btn edit" onclick="openEditModal(${todo.id})" title="Edit">
+                            ✏️
+                        </button>
+                        <button class="icon-btn delete" onclick="confirmDelete(${todo.id})" title="Delete">
+                            🗑️
+                        </button>
+                    </div>
+                </li>
+            `;
+        }).join('');
     }
     
     updateTodoCount();
@@ -236,6 +260,7 @@ async function handleAddTodo(e) {
     
     const title = todoTitle.value.trim();
     const description = todoDescription.value.trim();
+    const category = todoCategory.value;
     
     if (!title) {
         showError('Please enter a todo title');
@@ -246,6 +271,7 @@ async function handleAddTodo(e) {
         const newTodo = await createTodo({
             title,
             description: description || null,
+            category: category || null,
         });
         
         todos.unshift(newTodo);
@@ -291,6 +317,7 @@ function openEditModal(id) {
     editTodoId.value = todo.id;
     editTodoTitle.value = todo.title;
     editTodoDescription.value = todo.description || '';
+    editTodoCategory.value = todo.category || '';
     
     editModal.classList.remove('hidden');
     editTodoTitle.focus();
@@ -307,6 +334,7 @@ async function handleEditTodo(e) {
     const id = parseInt(editTodoId.value);
     const title = editTodoTitle.value.trim();
     const description = editTodoDescription.value.trim();
+    const category = editTodoCategory.value;
     
     if (!title) {
         showError('Please enter a todo title');
@@ -317,6 +345,7 @@ async function handleEditTodo(e) {
         const updatedTodo = await updateTodo(id, {
             title,
             description: description || null,
+            category: category || null,
         });
         
         const index = todos.findIndex(t => t.id === id);

@@ -65,6 +65,7 @@ def create_todo():
         new_todo = Todo(
             title=data['title'].strip(),
             description=data.get('description', '').strip() if data.get('description') else None,
+            category=data.get('category', '').strip() if data.get('category') else None,
             completed=data.get('completed', False)
         )
         
@@ -96,6 +97,9 @@ def update_todo(todo_id):
         
         if 'description' in data:
             todo.description = data['description'].strip() if data['description'] else None
+        
+        if 'category' in data:
+            todo.category = data['category'].strip() if data['category'] else None
         
         if 'completed' in data:
             todo.completed = bool(data['completed'])
