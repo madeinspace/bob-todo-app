@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 My Todo List</h1>
+            <p class="subtitle">Stay organized and productive</p>
+        </header>
+
+        <div class="todo-input-section">
+            <form id="todo-form">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="todo-title" 
+                        placeholder="What needs to be done?" 
+                        required
+                        autocomplete="off"
+                    >
+                    <textarea 
+                        id="todo-description" 
+                        placeholder="Add a description (optional)"
+                        rows="2"
+                    ></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <span class="btn-icon">+</span> Add Todo
+                </button>
+            </form>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+            <div class="todo-stats">
+                <span id="todo-count">0 todos</span>
+            </div>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Loading todos...</p>
+        </div>
+
+        <div id="error-message" class="error-message hidden"></div>
+
+        <ul id="todo-list" class="todo-list"></ul>
+
+        <div id="empty-state" class="empty-state hidden">
+            <div class="empty-icon">📋</div>
+            <h3>No todos yet</h3>
+            <p>Add your first todo to get started!</p>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Todo</h2>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <form id="edit-form">
+                <input type="hidden" id="edit-todo-id">
+                <div class="form-group">
+                    <label for="edit-todo-title">Title</label>
+                    <input 
+                        type="text" 
+                        id="edit-todo-title" 
+                        required
+                        autocomplete="off"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="edit-todo-description">Description</label>
+                    <textarea 
+                        id="edit-todo-description" 
+                        rows="3"
+                    ></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-edit">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>Made with ❤️ by Bob</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
